@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxPro India — GST, Income Tax & Business Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --bg: #f5f4fb;
+  --bg2: #eeecf9;
+  --purple: #5b2fd4;
+  --purple-mid: #7c52e8;
+  --purple-light: #a480f5;
+  --purple-pale: #ede8ff;
+  --purple-dim: rgba(91,47,212,0.08);
+  --green: #1a5c3a;
+  --green-mid: #237a4d;
+  --green-light: #2ea865;
+  --green-pale: #e3f5ec;
+  --green-dim: rgba(26,92,58,0.08);
+  --text: #1a1535;
+  --text-mid: #4a4270;
+  --text-muted: #8e88ab;
+  --border: rgba(91,47,212,0.12);
+  --border-green: rgba(26,92,58,0.15);
+  --shadow: 0 4px 24px rgba(91,47,212,0.1);
+  --shadow-hover: 0 12px 48px rgba(91,47,212,0.18);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+ 
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px;}
+ 
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+nav.scrolled{box-shadow:0 2px 20px rgba(91,47,212,0.08);}
+ 
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.logo-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-mid));
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#fff;font-weight:800;
+  font-family:'Fraunces',serif;
+}
+.logo-name{font-size:19px;font-weight:800;color:var(--text);letter-spacing:-0.02em;}
+.logo-name span{color:var(--purple);}
+ 
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;}
+.nav-links a{
+  color:var(--text-mid);text-decoration:none;
+  font-size:13.5px;font-weight:600;
+  padding:7px 14px;border-radius:7px;
+  transition:all 0.2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--purple);background:var(--purple-dim);}
+.nav-links a.active{color:var(--purple);}
+.nav-links a.active::after{content:'';display:block;height:2px;background:var(--purple);border-radius:2px;margin-top:2px;}
+ 
+.btn-nav{
+  background:var(--green);color:#fff!important;
+  padding:9px 20px!important;border-radius:100px!important;
+  font-weight:700!important;font-size:13px!important;
+  display:flex;align-items:center;gap:6px;
+  transition:all 0.2s!important;
+}
+.btn-nav:hover{background:var(--green-mid)!important;transform:translateY(-1px);box-shadow:0 4px 20px rgba(26,92,58,0.3)!important;}
+ 
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+ 
+.mobile-nav{
+  display:none;position:fixed;top:66px;left:0;right:0;z-index:199;
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:16px 5%;flex-direction:column;gap:4px;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{
+  color:var(--text-mid);text-decoration:none;font-size:15px;font-weight:600;
+  padding:12px 16px;border-radius:10px;transition:all 0.2s;
+}
+.mobile-nav a:hover{color:var(--purple);background:var(--purple-dim);}
+.mobile-nav .btn-nav{
+  background:var(--green)!important;color:#fff!important;
+  text-align:center;justify-content:center;margin-top:8px;
+  border-radius:100px!important;
+}
+ 
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;padding-top:66px;}
+.page.active{display:block;}
+ 
+/* ─── SHARED FORM CONTAINER ─── */
+.page-wrap{
+  max-width:680px;margin:0 auto;
+  padding:60px 20px 40px;
+}
+.page-wrap.wide{max-width:820px;}
+ 
+.page-header{text-align:center;margin-bottom:40px;}
+.page-header .feature-icons{
+  display:flex;justify-content:center;gap:32px;margin-bottom:28px;
+}
+.feat-ico{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.feat-ico .ico-circle{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:#fff;
+}
+.feat-ico span{font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;line-height:1.3;}
+ 
+.page-header h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(30px,5vw,48px);
+  font-weight:700;color:var(--text);
+  letter-spacing:-0.02em;margin-bottom:10px;
+}
+.page-header p{font-size:15px;color:var(--text-muted);max-width:460px;margin:0 auto;}
+ 
+/* ─── FORM CARD ─── */
+.form-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:20px;padding:36px;
+  box-shadow:var(--shadow);
+}
+ 
+.form-section-label{
+  font-size:13px;font-weight:700;color:var(--text);
+  margin-bottom:14px;display:flex;align-items:center;gap:4px;
+}
+.form-section-label .req{color:var(--purple);}
+ 
+/* Toggle buttons */
+.toggle-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.toggle-btn{
+  flex:1;min-width:120px;
+  padding:11px 16px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:#fff;color:var(--text-mid);
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:all 0.2s;text-align:center;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.toggle-btn:hover{border-color:var(--purple-light);color:var(--purple);}
+.toggle-btn.active{
+  border-color:var(--purple);color:var(--purple);
+  background:var(--purple-pale);
+}
+.toggle-group.grid2 .toggle-btn{min-width:calc(50% - 4px);max-width:calc(50% - 4px);}
+.toggle-group.grid3 .toggle-btn{min-width:calc(33% - 6px);}
+ 
+/* Form fields */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-col{display:flex;flex-direction:column;gap:5px;}
+.form-col.full{grid-column:1/-1;}
+ 
+label.field-label{font-size:12px;font-weight:700;color:var(--text-mid);}
+label.field-label .req{color:var(--purple);}
+ 
+input[type="text"],input[type="email"],input[type="tel"],
+select,textarea{
+  width:100%;padding:11px 14px;
+  border:1.5px solid #e0dbf5;
+  border-radius:var(--radius-sm);
+  background:#faf9ff;
+  color:var(--text);font-size:13.5px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  outline:none;transition:all 0.2s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--purple);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(91,47,212,0.08);
+}
+input::placeholder,textarea::placeholder{color:#bbb9d0;}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238e88ab' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+textarea{resize:vertical;min-height:80px;}
+ 
+.location-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+ 
+/* Radio groups */
+.radio-group{display:flex;gap:20px;flex-wrap:wrap;}
+.radio-opt{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;color:var(--text-mid);font-weight:500;}
+.radio-opt input{accent-color:var(--purple);width:15px;height:15px;cursor:pointer;}
+ 
+/* Submit button */
+.btn-submit{
+  width:100%;padding:16px;margin-top:24px;
+  background:var(--text);color:#fff;
+  border:none;border-radius:12px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:hover{background:var(--purple);transform:translateY(-1px);box-shadow:0 8px 30px rgba(91,47,212,0.25);}
+.btn-hint{text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px;}
+ 
+/* Divider */
+.form-divider{height:1px;background:var(--border);margin:20px 0;}
+ 
+/* ─── TRUST STRIP ─── */
+.trust-strip{
+  padding:32px 5%;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  background:var(--white);border-top:1px solid var(--border);
+}
+.trust-badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.trust-badge{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 18px;
+  border:1.5px solid var(--border-green);
+  border-radius:100px;
+  font-size:12px;font-weight:700;color:var(--green);
+}
+.trust-badge::before{content:'✓';font-size:11px;background:var(--green);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trust-stars{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.stars{color:#f5a623;font-size:22px;letter-spacing:3px;}
+.stars-label{font-size:13px;color:var(--text-muted);}
+.btn-google-reviews{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 20px;border:1.5px solid var(--border);
+  border-radius:100px;background:#fff;
+  font-size:13px;font-weight:600;color:var(--text-mid);
+  cursor:pointer;text-decoration:none;transition:all 0.2s;
+}
+.btn-google-reviews:hover{border-color:var(--purple);color:var(--purple);}
+ 
+/* ─── FOOTER ─── */
+footer{
+  background:var(--bg);border-top:1px solid var(--border);
+  padding:60px 5% 32px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:48px;margin-bottom:40px;
+}
+.footer-brand .logo{margin-bottom:14px;}
+.footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.7;max-width:260px;margin-bottom:18px;}
+.footer-socials{display:flex;gap:8px;}
+.soc{
+  width:33px;height:33px;border-radius:8px;
+  border:1.5px solid var(--border);background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--text-muted);cursor:pointer;
+  text-decoration:none;transition:all 0.2s;
+}
+.soc:hover{border-color:var(--purple);color:var(--purple);}
+.footer-col h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul a{color:var(--text-mid);text-decoration:none;font-size:13px;font-weight:500;transition:color 0.2s;}
+.footer-col ul a:hover{color:var(--purple);}
+.office-item{margin-bottom:16px;}
+.office-city{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.office-city::before{content:'📍';font-size:11px;}
+.office-addr{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:4px;}
+.office-phone{font-size:12px;color:var(--green);font-weight:600;}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:12px;color:var(--text-muted);}
+.footer-legal{display:flex;gap:20px;}
+.footer-legal a{font-size:12px;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.footer-legal a:hover{color:var(--purple);}
+ 
+/* ─── HOME PAGE ─── */
+.home-hero{
+  background:linear-gradient(160deg,var(--bg) 0%,#fff 60%);
+  min-height:calc(100vh - 66px);
+  display:flex;align-items:center;
+  padding:60px 5%;
+  position:relative;overflow:hidden;
+}
+.hero-bg-circle{
+  position:absolute;right:-100px;top:-80px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--purple-pale) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-bg-circle2{
+  position:absolute;left:-80px;bottom:-60px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-pale) 0%,transparent 70%);
+  pointer-events:none;
+}
+.home-two-col{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  max-width:1200px;margin:0 auto;width:100%;
+  position:relative;z-index:2;
+}
+.hero-left{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--purple-pale);border:1px solid rgba(91,47,212,0.2);
+  color:var(--purple);font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;margin-bottom:24px;
+}
+.badge-dot{width:6px;height:6px;background:var(--green-light);border-radius:50%;animation:pulse 2s ease infinite;}
+.hero-h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(36px,5vw,64px);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-0.03em;color:var(--text);
+  margin-bottom:20px;
+}
+.hero-h1 .accent{color:var(--purple);}
+.hero-h1 .green{color:var(--green);}
+.hero-p{font-size:16px;color:var(--text-muted);line-height:1.75;max-width:460px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--purple);color:#fff;
+  font-size:14px;font-weight:700;padding:13px 26px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.25s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-primary:hover{background:var(--purple-mid);transform:translateY(-2px);box-shadow:0 8px 28px rgba(91,47,212,0.3);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:var(--text);
+  font-size:14px;font-weight:700;padding:13px 26px;
+  border-radius:100px;text-decoration:none;
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all 0.25s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple);}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
+.h-stat .num{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--purple);}
+.h-stat .lbl{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;}
+ 
+/* Services quick card */
+.hero-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:20px;padding:28px;
+  box-shadow:var(--shadow);
+}
+.hero-card .card-hdr{
+  font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--text-muted);margin-bottom:20px;
+}
+.quick-service{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 16px;border-radius:10px;
+  border:1px solid var(--border);background:var(--bg);
+  margin-bottom:10px;cursor:pointer;transition:all 0.2s;
+  text-decoration:none;color:var(--text);
+}
+.quick-service:hover{border-color:var(--purple-light);background:var(--purple-pale);transform:translateX(4px);}
+.qs-ico{
+  width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.qs-purple{background:var(--purple-pale);}
+.qs-green{background:var(--green-pale);}
+.qs-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.qs-desc{font-size:11px;color:var(--text-muted);}
+.qs-arrow{margin-left:auto;color:var(--text-muted);font-size:13px;}
+ 
+/* Home services grid */
+.home-services{padding:80px 5%;background:var(--white);}
+.section-label{
+  font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:0.12em;color:var(--purple);margin-bottom:10px;
+}
+.section-h2{
+  font-family:'Fraunces',serif;font-size:clamp(28px,4vw,44px);
+  font-weight:700;letter-spacing:-0.02em;color:var(--text);
+  margin-bottom:12px;
+}
+.section-sub{font-size:15px;color:var(--text-muted);max-width:460px;line-height:1.65;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px;flex-wrap:wrap;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;}
+.s-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:16px;padding:28px;
+  cursor:pointer;transition:all 0.25s;text-decoration:none;color:var(--text);display:block;
+}
+.s-card:hover{border-color:var(--purple-light);transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.s-ico{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:20px;
+}
+.s-card h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:10px;}
+.s-card p{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;}
+.s-link{font-size:12px;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:6px;transition:gap 0.2s;}
+.s-card:hover .s-link{gap:10px;}
+ 
+/* Why us */
+.why-section{padding:80px 5%;background:var(--bg);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:48px;}
+.why-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:14px;padding:24px;transition:all 0.2s;
+}
+.why-card:hover{border-color:var(--purple-light);transform:translateY(-3px);}
+.why-ico{font-size:26px;margin-bottom:14px;}
+.why-card h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.why-card p{font-size:12.5px;color:var(--text-muted);line-height:1.55;}
+ 
+/* ─── AI ASSISTANT PAGE ─── */
+.ai-page{background:linear-gradient(160deg,var(--bg) 0%,#fff 50%);}
+.ai-wrap{max-width:820px;margin:0 auto;padding:40px 20px 40px;}
+ 
+.ai-chat-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ai-chat-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 24px;border-bottom:1px solid var(--border);
+}
+.ai-hdr-left{display:flex;align-items:center;gap:12px;}
+.ai-avatar{
+  width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,var(--purple),var(--purple-mid));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.ai-name{font-size:14px;font-weight:700;color:var(--text);}
+.ai-online{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green-light);font-weight:600;}
+.online-dot{width:6px;height:6px;background:var(--green-light);border-radius:50%;animation:pulse 2s ease infinite;}
+.ai-new-conv{
+  font-size:12px;font-weight:700;color:var(--purple);
+  background:var(--purple-pale);padding:6px 14px;border-radius:100px;
+  cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;
+}
+.ai-new-conv:hover{background:var(--purple);color:#fff;}
+ 
+.ai-topics-section{padding:28px 24px 20px;}
+.ai-topics-label{font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;}
+.ai-topics-sub{font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.agentic-badge{
+  display:flex;align-items:center;gap:6px;
+  background:var(--green-pale);border:1px solid var(--border-green);
+  color:var(--green);font-size:11px;font-weight:700;
+  padding:5px 12px;border-radius:100px;white-space:nowrap;
+}
+ 
+.topic-list{display:flex;flex-direction:column;gap:10px;}
+.topic-item{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;border:1.5px solid var(--border);
+  border-radius:12px;background:#faf9ff;cursor:pointer;
+  transition:all 0.2s;
+}
+.topic-item:hover{border-color:var(--purple-light);background:var(--purple-pale);transform:translateX(4px);}
+.topic-ico{
+  width:40px;height:40px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.topic-text{flex:1;}
+.topic-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.topic-desc{font-size:12px;color:var(--text-muted);line-height:1.4;}
+.topic-arrow{color:var(--text-muted);font-size:14px;flex-shrink:0;}
+ 
+.ai-chat-area{
+  min-height:260px;padding:20px 24px;
+  display:flex;flex-direction:column;gap:16px;
+  border-top:1px solid var(--border);
+  display:none;
+}
+.ai-chat-area.visible{display:flex;}
+.chat-msg{display:flex;gap:10px;max-width:85%;}
+.chat-msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.cmsg-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.chat-msg.ai .cmsg-avatar{background:var(--purple-pale);}
+.chat-msg.user .cmsg-avatar{background:var(--green-pale);}
+.cmsg-bubble{
+  padding:11px 16px;border-radius:12px;font-size:13.5px;line-height:1.6;
+}
+.chat-msg.ai .cmsg-bubble{background:var(--bg);border:1px solid var(--border);border-bottom-left-radius:4px;}
+.chat-msg.user .cmsg-bubble{background:var(--purple-pale);border:1px solid rgba(91,47,212,0.15);border-bottom-right-radius:4px;color:var(--text);}
+ 
+.ai-quick-actions{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:14px 24px;border-top:1px solid var(--border);
+}
+.ai-quick-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;border:1.5px solid var(--border);
+  border-radius:100px;background:#fff;
+  font-size:11.5px;font-weight:600;color:var(--text-mid);
+  cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;
+}
+.ai-quick-btn:hover{border-color:var(--purple);color:var(--purple);}
+ 
+.ai-input-area{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 20px;border-top:1px solid var(--border);
+}
+.ai-input{
+  flex:1;padding:12px 18px;border:1.5px solid var(--border);
+  border-radius:100px;background:var(--bg);
+  font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--text);outline:none;transition:all 0.2s;
+}
+.ai-input:focus{border-color:var(--purple);background:#fff;box-shadow:0 0 0 3px rgba(91,47,212,0.07);}
+.ai-input::placeholder{color:var(--text-muted);}
+.ai-send{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--purple);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;transition:all 0.2s;
+}
+.ai-send:hover{background:var(--purple-mid);transform:scale(1.05);}
+.ai-disclaimer{
+  text-align:center;font-size:11px;color:var(--text-muted);
+  padding:10px 24px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-top:1px solid var(--border);
+}
+ 
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(20px);transition:all 0.55s cubic-bezier(0.22,1,0.36,1);}
+.reveal.vis{opacity:1;transform:translateY(0);}
+ 
+/* ─── ANIMATIONS ─── */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+ 
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .home-two-col{grid-template-columns:1fr;}
+  .hero-card{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .btn-nav{display:none;}
+  .hamburger{display:flex;}
+  .home-hero{padding:40px 5% 60px;}
+  .form-card{padding:24px 20px;}
+  .form-row{grid-template-columns:1fr;}
+  .location-row{grid-template-columns:1fr;}
+  .toggle-group.grid3 .toggle-btn{min-width:calc(50% - 4px);}
+  .footer-grid{grid-template-columns:1fr;}
+  .section-header{flex-direction:column;align-items:flex-start;}
+  .ai-topics-sub{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;}
+  .btn-primary,.btn-outline{justify-content:center;text-align:center;}
+  .hero-stats{gap:20px;}
+  .toggle-group.grid2 .toggle-btn{min-width:100%;max-width:100%;}
+}
+</style>
+</head>
+<body>
+ 
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#" class="logo" onclick="showPage('home');return false;">
+    <div class="logo-icon">T</div>
+    <span class="logo-name">Tax<span>Pro</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('itr');return false;" data-page="itr">ITR</a></li>
+    <li><a href="#" onclick="showPage('gst');return false;" data-page="gst">GST</a></li>
+    <li><a href="#" onclick="showPage('business');return false;" data-page="business">Start Business</a></li>
+    <li><a href="#" onclick="showPage('roc');return false;" data-page="roc">ROC</a></li>
+    <li><a href="#" onclick="showPage('ai');return false;" data-page="ai">AI Assistants</a></li>
+    <li><a href="#" onclick="showPage('home');return false;" class="btn-nav">📞 Get Started</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('itr');toggleMenu();return false;">ITR</a>
+  <a href="#" onclick="showPage('gst');toggleMenu();return false;">GST</a>
+  <a href="#" onclick="showPage('business');toggleMenu();return false;">Start Business</a>
+  <a href="#" onclick="showPage('roc');toggleMenu();return false;">ROC</a>
+  <a href="#" onclick="showPage('ai');toggleMenu();return false;">AI Assistants</a>
+  <a href="#" class="btn-nav" onclick="showPage('home');toggleMenu();return false;">📞 Get Started</a>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <!-- Hero -->
+  <section class="home-hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="home-two-col">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          India's Trusted Tax & Compliance Platform
+        </div>
+        <h1 class="hero-h1">
+          Taxes & Compliance,<br>
+          <span class="accent">Simplified</span> for<br>
+          <span class="green">Indian Businesses</span>
+        </h1>
+        <p class="hero-p">GST registration, income tax filing, company incorporation, ROC compliance — all handled by expert CAs. Fast, accurate, fully online.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary" onclick="showPage('gst');return false;">Explore Services →</a>
+          <a href="#" class="btn-outline" onclick="showPage('ai');return false;">🤖 Ask AI Assistant</a>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><div class="num">50K+</div><div class="lbl">Clients Served</div></div>
+          <div class="h-stat"><div class="num">99.8%</div><div class="lbl">Filing Accuracy</div></div>
+          <div class="h-stat"><div class="num">15+</div><div class="lbl">CA Experts</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-hdr">Quick Access</div>
+        <a href="#" class="quick-service" onclick="showPage('gst');return false;">
+          <div class="qs-ico qs-purple">📊</div>
+          <div><div class="qs-name">GST Services</div><div class="qs-desc">Registration & monthly filing</div></div>
+          <span class="qs-arrow">→</span>
+        </a>
+        <a href="#" class="quick-service" onclick="showPage('itr');return false;">
+          <div class="qs-ico qs-green">💸</div>
+          <div><div class="qs-name">Income Tax (ITR)</div><div class="qs-desc">All ITR forms, max refund</div></div>
+          <span class="qs-arrow">→</span>
+        </a>
+        <a href="#" class="quick-service" onclick="showPage('business');return false;">
+          <div class="qs-ico qs-purple">🏢</div>
+          <div><div class="qs-name">Start a Business</div><div class="qs-desc">Pvt Ltd, LLP, OPC & more</div></div>
+          <span class="qs-arrow">→</span>
+        </a>
+        <a href="#" class="quick-service" onclick="showPage('roc');return false;">
+          <div class="qs-ico qs-green">📋</div>
+          <div><div class="qs-name">ROC Compliance</div><div class="qs-desc">Annual filings & MCA forms</div></div>
+          <span class="qs-arrow">→</span>
+        </a>
+        <a href="#" class="quick-service" onclick="showPage('ai');return false;">
+          <div class="qs-ico qs-purple">🤖</div>
+          <div><div class="qs-name">AI Tax Assistant</div><div class="qs-desc">Instant compliance answers</div></div>
+          <span class="qs-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Services -->
+  <section class="home-services">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Our Services</div>
+        <h2 class="section-h2">Complete Tax &<br>Compliance Solutions</h2>
+      </div>
+      <p class="section-sub">Expert CA-backed services for every stage of your business journey.</p>
+    </div>
+    <div class="services-grid">
+      <a href="#" class="s-card reveal" onclick="showPage('gst');return false;">
+        <div class="s-ico" style="background:var(--purple-pale)">📊</div>
+        <h3>GST Services</h3>
+        <p>Registration, GSTR-1/3B monthly filings, annual returns, LUT, and notice handling by qualified CAs.</p>
+        <span class="s-link">Learn more <span>→</span></span>
+      </a>
+      <a href="#" class="s-card reveal" onclick="showPage('itr');return false;">
+        <div class="s-ico" style="background:var(--green-pale)">💸</div>
+        <h3>Income Tax Filing</h3>
+        <p>ITR-1 to ITR-6 for individuals, companies, trusts. Capital gains, foreign income, presumptive taxation.</p>
+        <span class="s-link">Learn more <span>→</span></span>
+      </a>
+      <a href="#" class="s-card reveal" onclick="showPage('business');return false;">
+        <div class="s-ico" style="background:var(--purple-pale)">🏢</div>
+        <h3>Business Registration</h3>
+        <p>Pvt Ltd, LLP, OPC, Sole Proprietorship — complete incorporation with DSC, DIN & MoA drafting.</p>
+        <span class="s-link">Learn more <span>→</span></span>
+      </a>
+      <a href="#" class="s-card reveal" onclick="showPage('roc');return false;">
+        <div class="s-ico" style="background:var(--green-pale)">📋</div>
+        <h3>ROC Compliance</h3>
+        <p>MGT-7, AOC-4, DIR-3 KYC, event-based MCA filings and statutory register maintenance.</p>
+        <span class="s-link">Learn more <span>→</span></span>
+      </a>
+      <a href="#" class="s-card reveal" onclick="showPage('ai');return false;">
+        <div class="s-ico" style="background:var(--purple-pale)">🤖</div>
+        <h3>AI Tax Assistant</h3>
+        <p>Instant answers to your GST, income tax, and compliance queries — trained on Indian tax laws.</p>
+        <span class="s-link">Try Now <span>→</span></span>
+      </a>
+      <div class="s-card reveal" style="background:linear-gradient(135deg,var(--purple),var(--purple-mid));border-color:transparent;color:#fff;">
+        <div class="s-ico" style="background:rgba(255,255,255,0.2)">📞</div>
+        <h3 style="color:#fff;">Talk to a CA Expert</h3>
+        <p style="color:rgba(255,255,255,0.75);">Free 30-minute consultation with a qualified CA. No obligations, no hidden charges.</p>
+        <span class="s-link" style="color:#fff;">Book Now <span>→</span></span>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Why us -->
+  <section class="why-section">
+    <div class="section-label">Why TaxPro</div>
+    <h2 class="section-h2">Built for Indian Businesses</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-ico">🎓</div>
+        <h4>Qualified CA Team</h4>
+        <p>15+ chartered accountants, CMAs, and CS professionals serving businesses across India.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">⚡</div>
+        <h4>Fast Turnaround</h4>
+        <p>Most registrations completed in 24–72 hours. Monthly filings handled before deadlines.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">🔒</div>
+        <h4>Secure & Confidential</h4>
+        <p>Bank-grade encryption for all your documents. Your data is never shared without consent.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">💬</div>
+        <h4>WhatsApp Support</h4>
+        <p>Direct CA support via WhatsApp and email. Quick responses during business hours.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">💰</div>
+        <h4>Transparent Pricing</h4>
+        <p>All-inclusive pricing with no hidden fees. Government charges billed separately & clearly.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-ico">🗓️</div>
+        <h4>Proactive Reminders</h4>
+        <p>Never miss a deadline. We track and remind you of all upcoming compliance due dates.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Trust strip -->
+  <div class="trust-strip">
+    <div class="trust-badges">
+      <div class="trust-badge">MSME Registered</div>
+      <div class="trust-badge">GST Compliant</div>
+      <div class="trust-badge">MCA Partner</div>
+      <div class="trust-badge">Startup India</div>
+    </div>
+    <div class="trust-stars">
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">Trusted by 10,000+ clients across India. See what they say about us.</div>
+    </div>
+    <a href="#" class="btn-google-reviews">⭐ Read our Google Reviews ↗</a>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     GST PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-gst">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h1>GST Services</h1>
+      <p>Registration & filing made simple. Just fill this quick form.</p>
+    </div>
+ 
+    <div class="form-card">
+      <div class="form-section-label">What do you need? <span class="req">*</span></div>
+      <div class="toggle-group grid2" id="gstNeedGroup">
+        <button class="toggle-btn active" onclick="handleGSTType(this)">GST Registration</button>
+        <button class="toggle-btn" onclick="handleGSTType(this)">GST Filing</button>
+       <!-- <button class="toggle-btn active" onclick="selectToggle(this,'gstNeedGroup')">GST Registration</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'gstNeedGroup')">GST Filing</button>--->
+      </div>
+ 
+      <div id="gstRegFields">
+        <div class="form-section-label">Business Type <span class="req">*</span></div>
+        <div class="toggle-group" id="bizTypeGroup">
+          <button class="toggle-btn" onclick="selectToggle(this,'bizTypeGroup')">Individual</button>
+          <button class="toggle-btn" onclick="selectToggle(this,'bizTypeGroup')">Proprietorship</button>
+          <button class="toggle-btn" onclick="selectToggle(this,'bizTypeGroup')">Partnership</button>
+          <button class="toggle-btn" onclick="selectToggle(this,'bizTypeGroup')">Company/LLP</button>
+        </div>
+      </div>
+      <div id="gstFilingFields" style="display:none;">
+  <div class="form-section-label">GST Filing Details <span class="req">*</span></div>
+
+  <div class="toggle-group grid2" id="gstReturnType">
+    <button class="toggle-btn active" onclick="selectToggle(this,'gstReturnType')">GSTR-1</button>
+    <button class="toggle-btn" onclick="selectToggle(this,'gstReturnType')">GSTR-3B</button>
+  </div>
+
+  <div class="form-row">
+    <div class="form-col">
+      <label class="field-label">GST Number <span class="req">*</span></label>
+      <input type="text" placeholder="Enter GSTIN">
+    </div>
+    <div class="form-col">
+      <label class="field-label">Filing Period <span class="req">*</span></label>
+      <input type="text" placeholder="e.g. March 2026">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-col full">
+      <label class="field-label">Turnover Details (Optional)</label>
+      <input type="text" placeholder="Enter turnover or sales details">
+    </div>
+  </div>
+</div>
+ 
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="field-label">Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="9876543210">
+        </div>
+        <div class="form-col">
+          <label class="field-label">Email <span class="req">*</span></label>
+          <input type="email" placeholder="Your email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Nature of Business (Optional)</label>
+          <input type="text" placeholder="e.g. Retail, Services, Manufacturing">
+        </div>
+      </div>
+      <div class="form-section-label" style="margin-top:8px;">State <span class="req">*</span></div>
+      <div class="location-row">
+        <select><option value="">Select State</option><option>Andhra Pradesh</option><option>Delhi</option><option>Gujarat</option><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Other</option></select>
+        <input type="text" placeholder="Enter city">
+        <input type="text" placeholder="6-digit pincode">
+      </div>
+ 
+      <button class="btn-submit">Get Expert Help →</button>
+      <p class="btn-hint">Our team will contact you within 2 hours</p>
+    </div>
+  </div>
+ 
+  <div class="trust-strip">
+    <div class="trust-badges">
+      <div class="trust-badge">MSME Registered</div>
+      <div class="trust-badge">GST Compliant</div>
+      <div class="trust-badge">MCA Partner</div>
+      <div class="trust-badge">Startup India</div>
+    </div>
+    <div class="trust-stars">
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">Trusted by 10,000+ clients across India. See what they say about us.</div>
+    </div>
+    <a href="#" class="btn-google-reviews">⭐ Read our Google Reviews ↗</a>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     ITR PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-itr">
+  <div class="page-wrap">
+    <div class="page-header">
+      <div class="feature-icons">
+        <div class="feat-ico">
+          <div class="ico-circle">📄</div>
+          <span>ITR &<br>forms</span>
+        </div>
+        <div class="feat-ico">
+          <div class="ico-circle">⚙️</div>
+          <span>Tax<br>optimized</span>
+        </div>
+        <div class="feat-ico">
+          <div class="ico-circle">✅</div>
+          <span>Compliant</span>
+        </div>
+        <div class="feat-ico">
+          <div class="ico-circle">💰</div>
+          <span>Refund<br>focus</span>
+        </div>
+      </div>
+      <h1>Income Tax Filing</h1>
+      <p>Quick ITR filing. Fill this form to get started.</p>
+    </div>
+ 
+    <div class="form-card">
+      <div class="form-section-label">Who is filing? <span class="req">*</span></div>
+      <div class="toggle-group" id="itrWhoGroup">
+        <button class="toggle-btn active" onclick="selectToggle(this,'itrWhoGroup')">Individual</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'itrWhoGroup')">Partnership</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'itrWhoGroup')">Company</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'itrWhoGroup')">Trust/Society</button>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="field-label">Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="9876543210">
+        </div>
+        <div class="form-col">
+          <label class="field-label">Email <span class="req">*</span></label>
+          <input type="email" placeholder="Your email">
+        </div>
+      </div>
+ 
+      <div class="form-divider"></div>
+      <div class="form-section-label">Assessment Year <span class="req">*</span></div>
+      <div class="toggle-group grid2" id="ayGroup">
+        <button class="toggle-btn active" onclick="selectToggle(this,'ayGroup')">AY 2025-26</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'ayGroup')">AY 2024-25</button>
+      </div>
+ 
+      <div class="form-section-label">Income Sources <span class="req">*</span></div>
+      <div class="toggle-group" id="incomeGroup" style="flex-wrap:wrap;">
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">Salary</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">Business/Profession</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">Capital Gains</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">House Property</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">Foreign Income</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 14px;">Other</button>
+      </div>
+ 
+      <div class="form-section-label" style="margin-top:8px;">Any tax notice received? <span class="req">*</span></div>
+      <div class="radio-group" style="margin-bottom:20px;">
+        <label class="radio-opt"><input type="radio" name="notice" value="yes"> Yes</label>
+        <label class="radio-opt"><input type="radio" name="notice" value="no" checked> No</label>
+      </div>
+ 
+      <button class="btn-submit">File My ITR →</button>
+      <p class="btn-hint">Maximum refund, zero notice guarantee</p>
+    </div>
+  </div>
+ 
+  <div class="trust-strip">
+    <div class="trust-badges">
+      <div class="trust-badge">MSME Registered</div>
+      <div class="trust-badge">GST Compliant</div>
+      <div class="trust-badge">MCA Partner</div>
+      <div class="trust-badge">Startup India</div>
+    </div>
+    <div class="trust-stars">
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">Trusted by 10,000+ clients across India. See what they say about us.</div>
+    </div>
+    <a href="#" class="btn-google-reviews">⭐ Read our Google Reviews ↗</a>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     BUSINESS PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-business">
+  <div class="page-wrap wide">
+    <div class="page-header">
+      <h1>Start Your Business</h1>
+      <p>Register your company in simple steps. Just fill this quick form.</p>
+    </div>
+ 
+    <div class="form-card">
+      <div class="form-section-label">What type of business? <span class="req">*</span></div>
+      <div class="toggle-group" id="bizGroup" style="flex-wrap:wrap;">
+        <button class="toggle-btn" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">Proprietorship</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">Partnership Firm</button>
+        <button class="toggle-btn active" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">Pvt Ltd Company</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">LLP</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">One Person Company</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'bizGroup')" style="min-width:calc(33% - 8px)">Section 8 (NGO)</button>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="field-label">Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="9876543210">
+        </div>
+        <div class="form-col">
+          <label class="field-label">Email <span class="req">*</span></label>
+          <input type="email" placeholder="Your email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Business Name (Optional)</label>
+          <input type="text" placeholder="Enter your business name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Nature of Business (Optional)</label>
+          <input type="text" placeholder="e.g., Trading, Services, Manufacturing">
+        </div>
+      </div>
+ 
+      <div class="location-row">
+        <select><option value="">Select State</option><option>Andhra Pradesh</option><option>Delhi</option><option>Gujarat</option><option>Karnataka</option><option>Maharashtra</option><option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Other</option></select>
+        <input type="text" placeholder="Enter city">
+        <input type="text" placeholder="Pincode (Optional)">
+      </div>
+ 
+      <div class="form-divider"></div>
+      <div class="form-section-label">Need GST registration too?</div>
+      <div class="radio-group" style="margin-bottom:16px;">
+        <label class="radio-opt"><input type="radio" name="gst_need" value="yes"> Yes</label>
+        <label class="radio-opt"><input type="radio" name="gst_need" value="no" checked> No</label>
+        <label class="radio-opt"><input type="radio" name="gst_need" value="unsure"> Not Sure</label>
+      </div>
+      <div class="form-section-label">Need accounting support?</div>
+      <div class="radio-group" style="margin-bottom:8px;">
+        <label class="radio-opt"><input type="radio" name="accounting" value="yes"> Yes</label>
+        <label class="radio-opt"><input type="radio" name="accounting" value="no" checked> No</label>
+        <label class="radio-opt"><input type="radio" name="accounting" value="unsure"> Not Sure</label>
+      </div>
+ 
+      <button class="btn-submit">Get Expert Help →</button>
+      <p class="btn-hint">Our team will contact you within 2 hours</p>
+    </div>
+  </div>
+ 
+  <div class="trust-strip">
+    <div class="trust-badges">
+      <div class="trust-badge">MSME Registered</div>
+      <div class="trust-badge">GST Compliant</div>
+      <div class="trust-badge">MCA Partner</div>
+      <div class="trust-badge">Startup India</div>
+    </div>
+    <div class="trust-stars">
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">Trusted by 10,000+ clients across India. See what they say about us.</div>
+    </div>
+    <a href="#" class="btn-google-reviews">⭐ Read our Google Reviews ↗</a>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     ROC PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-roc">
+  <div class="page-wrap wide">
+    <div class="page-header">
+      <h1>ROC Compliance</h1>
+      <p>Annual filings, director changes & company compliance. Just fill this quick form.</p>
+    </div>
+ 
+    <div class="form-card">
+      <div class="form-section-label">What type of company? <span class="req">*</span></div>
+      <div class="toggle-group grid3" id="compTypeGroup">
+        <button class="toggle-btn active" onclick="selectToggle(this,'compTypeGroup')">Pvt Ltd</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'compTypeGroup')">LLP</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'compTypeGroup')">OPC</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'compTypeGroup')">Public Ltd</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'compTypeGroup')">Section 8</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'compTypeGroup')">Partnership</button>
+      </div>
+ 
+      <div class="form-section-label">What do you need? <span class="req">*</span></div>
+      <div class="toggle-group" id="rocNeedGroup" style="flex-wrap:wrap;">
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Annual Filings</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Director Changes</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Share Capital Changes</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Address Change</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Auditor Appointment</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Director KYC</button>
+        <button class="toggle-btn" onclick="multiToggle(this)" style="min-width:auto;flex:none;padding:9px 16px;">Other Compliance</button>
+      </div>
+ 
+      <div class="form-section-label">Is it urgent or delayed? <span class="req">*</span></div>
+      <div class="toggle-group grid3" id="urgencyGroup">
+        <button class="toggle-btn active" onclick="selectToggle(this,'urgencyGroup')">Regular</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'urgencyGroup')">Urgent</button>
+        <button class="toggle-btn" onclick="selectToggle(this,'urgencyGroup')">Delayed/Pending</button>
+      </div>
+ 
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Enter your full name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="field-label">Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="9876543210">
+        </div>
+        <div class="form-col">
+          <label class="field-label">Email <span class="req">*</span></label>
+          <input type="email" placeholder="Your email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col full">
+          <label class="field-label">Additional Details (Optional)</label>
+          <textarea placeholder="Any specific compliance requirements or context..."></textarea>
+        </div>
+      </div>
+ 
+      <button class="btn-submit">Get Expert Help →</button>
+      <p class="btn-hint">Our team will contact you within 2 hours</p>
+    </div>
+  </div>
+ 
+  <div class="trust-strip">
+    <div class="trust-badges">
+      <div class="trust-badge">MSME Registered</div>
+      <div class="trust-badge">GST Compliant</div>
+      <div class="trust-badge">MCA Partner</div>
+      <div class="trust-badge">Startup India</div>
+    </div>
+    <div class="trust-stars">
+      <div class="stars">★★★★★</div>
+      <div class="stars-label">Trusted by 10,000+ clients across India. See what they say about us.</div>
+    </div>
+    <a href="#" class="btn-google-reviews">⭐ Read our Google Reviews ↗</a>
+  </div>
+</div>
+ 
+<!-- ══════════════════════════════════════
+     AI ASSISTANT PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="ai-wrap">
+    <div class="ai-chat-card">
+      <!-- Header -->
+      <div class="ai-chat-hdr">
+        <div class="ai-hdr-left">
+          <div class="ai-avatar">🤖</div>
+          <div>
+            <div class="ai-name">TaxPro AI</div>
+            <div class="ai-online"><span class="online-dot"></span>Always available for your tax queries</div>
+          </div>
+        </div>
+        <button class="ai-new-conv" onclick="resetAIChat()">New conversation</button>
+      </div>
+ 
+      <!-- Topics -->
+      <div class="ai-topics-section" id="aiTopics">
+        <div class="ai-topics-label">Questions people ask our AI first</div>
+        <div class="ai-topics-sub">
+          <span>Pick a topic — the assistant answers in plain language, then you can go deeper with follow-ups. Or type your own question below.</span>
+          <div class="agentic-badge">🔗 Agentic chat — refine and explore</div>
+        </div>
+ 
+        <div class="topic-list">
+          <div class="topic-item" onclick="askTopic('Your GST registration roadmap','Eligibility, documents, portal steps — get a clear sequence you can act on.')">
+            <div class="topic-ico" style="background:var(--green-pale)">📊</div>
+            <div class="topic-text">
+              <div class="topic-title">Your GST registration roadmap</div>
+              <div class="topic-desc">Eligibility, documents, portal steps — get a clear sequence you can act on.</div>
+            </div>
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="topic-item" onclick="askTopic('Pick the right ITR & paperwork','Salaried plus other income? See which form fits and what to keep ready.')">
+            <div class="topic-ico" style="background:var(--purple-pale)">📄</div>
+            <div class="topic-text">
+              <div class="topic-title">Pick the right ITR & paperwork</div>
+              <div class="topic-desc">Salaried plus other income? See which form fits and what to keep ready.</div>
+            </div>
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="topic-item" onclick="askTopic('ROC & director compliance','Annual filings, KYC, and deadlines so governance stays on track.')">
+            <div class="topic-ico" style="background:var(--green-pale)">🏛️</div>
+            <div class="topic-text">
+              <div class="topic-title">ROC & director compliance</div>
+              <div class="topic-desc">Annual filings, KYC, and deadlines so governance stays on track.</div>
+            </div>
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="topic-item" onclick="askTopic('Notices & appeals — first steps','How to read a notice, respond calmly, and when to involve your CA.')">
+            <div class="topic-ico" style="background:var(--purple-pale)">⚠️</div>
+            <div class="topic-text">
+              <div class="topic-title">Notices & appeals — first steps</div>
+              <div class="topic-desc">How to read a notice, respond calmly, and when to involve your CA.</div>
+            </div>
+            <span class="topic-arrow">›</span>
+          </div>
+          <div class="topic-item" onclick="askTopic('LLP vs private limited company','Liability, compliance load, and funding — compare before you incorporate.')">
+            <div class="topic-ico" style="background:var(--green-pale)">⚖️</div>
+            <div class="topic-text">
+              <div class="topic-title">LLP vs private limited</div>
+              <div class="topic-desc">Liability, compliance load, and funding — compare before you incorporate.</div>
+            </div>
+            <span class="topic-arrow">›</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Chat area (hidden initially) -->
+      <div class="ai-chat-area" id="aiChatArea"></div>
+ 
+      <!-- Quick actions -->
+      <div class="ai-quick-actions">
+        <button class="ai-quick-btn" onclick="quickAction('Check GST Status')">🔍 Check GST Status</button>
+        <button class="ai-quick-btn" onclick="quickAction('Tax Calculator')">🧮 Tax Calculator</button>
+        <button class="ai-quick-btn" onclick="quickAction('Talk to a Human')">🎧 Talk to a Human</button>
+        <button class="ai-quick-btn" onclick="quickAction('View ROC Records')">🕐 View ROC Records</button>
+      </div>
+ 
+      <!-- Input -->
+      <div class="ai-input-area">
+        <input class="ai-input" id="aiInput" placeholder="Ask about your taxes, compliance, or filings..." onkeydown="if(event.key==='Enter')sendAI()">
+        <button class="ai-send" onclick="sendAI()">→</button>
+      </div>
+ 
+      <div class="ai-disclaimer">
+        <span>TaxPro AI can make mistakes. Verify critical tax information with a qualified CA/CS.</span>
+        <span style="display:flex;align-items:center;gap:5px;color:var(--green);font-size:11px;font-weight:600;">🔒 Encrypted & secure in this browser</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── SHARED FOOTER (rendered after each page) ─── -->
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" onclick="showPage('home');return false;" style="margin-bottom:14px;display:inline-flex;">
+        <div class="logo-icon">T</div>
+        <span class="logo-name">Tax<span>Pro</span> India</span>
+      </a>
+      <p>Professional tax and compliance services backed by qualified CA/CMA/CS experts.</p>
+      <div class="footer-socials">
+        <a class="soc" href="#">📸</a>
+        <a class="soc" href="#">𝕏</a>
+        <a class="soc" href="#">▶</a>
+        <a class="soc" href="#">💼</a>
+        <a class="soc" href="#">in</a>
+        <a class="soc" href="#">📍</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+        <li><a href="#" onclick="showPage('gst');return false;">GST Services</a></li>
+        <li><a href="#" onclick="showPage('itr');return false;">Income Tax Filing</a></li>
+        <li><a href="#" onclick="showPage('business');return false;">Start a Business</a></li>
+        <li><a href="#" onclick="showPage('roc');return false;">ROC Compliance</a></li>
+        <li><a href="#">Other Services</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">GST Registration</a></li>
+        <li><a href="#">GST Return Filing</a></li>
+        <li><a href="#">ITR Filing</a></li>
+        <li><a href="#">Pvt Ltd Registration</a></li>
+        <li><a href="#">LLP Registration</a></li>
+        <li><a href="#">MSME / Udyam</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Offices</h4>
+      <div class="office-item">
+        <div class="office-city">Chennai</div>
+        <div class="office-addr">1227, 18th Main Road, Anna Nagar West,<br>Chennai - 600040</div>
+        <div class="office-phone">📞 044 43523344</div>
+      </div>
+      <div class="office-item">
+        <div class="office-city">Guntur</div>
+        <div class="office-addr">15/1 Arundelpet, Guntur, AP - 522002</div>
+        <div class="office-phone">📞 9696 160160</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>✉ support@taxpro.in &nbsp;|&nbsp; 🌐 taxpro.in &nbsp;&nbsp; © 2025 Starkbros Consultancy Pvt Ltd. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/919696160160" style="position:fixed;bottom:80px;right:20px;z-index:300;background:#25d366;color:#fff;padding:10px 18px;border-radius:100px;font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:7px;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+  💬 WhatsApp
+</a>
+<a href="tel:+919696160160" style="position:fixed;bottom:28px;right:20px;z-index:300;background:var(--text);color:#fff;padding:10px 18px;border-radius:100px;font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:7px;box-shadow:0 4px 20px rgba(0,0,0,0.15);transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+  📞 9696 160160
+</a>
+ 
+<script>
+// ─── PAGE SWITCHING ───
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+ 
+  // Update active nav link
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.style.color = '';
+    a.style.fontWeight = '';
+  });
+  const activeLink = document.querySelector(`.nav-links a[data-page="${name}"]`);
+  if (activeLink) { activeLink.style.color = 'var(--purple)'; activeLink.style.fontWeight = '700'; }
+ 
+  window.scrollTo({top:0, behavior:'smooth'});
+  initReveal();
+}
+ 
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const hbg = document.getElementById('hbg');
+  const mNav = document.getElementById('mobileNav');
+  hbg.classList.toggle('open');
+  mNav.classList.toggle('open');
+}
+ 
+// ─── NAV SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+ 
+// ─── TOGGLE BUTTONS (single select) ───
+function selectToggle(btn, groupId) {
+  document.querySelectorAll(`#${groupId} .toggle-btn`).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function handleGSTType(btn) {
+  // toggle active button
+  document.querySelectorAll('#gstNeedGroup .toggle-btn')
+    .forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const value = btn.innerText.trim();
+
+  const reg = document.getElementById('gstRegFields');
+  const filing = document.getElementById('gstFilingFields');
+
+  if (value === 'GST Registration') {
+    reg.style.display = 'block';
+    filing.style.display = 'none';
+  } else {
+    reg.style.display = 'none';
+    filing.style.display = 'block';
+  }
+}
+ 
+// ─── MULTI TOGGLE ───
+function multiToggle(btn) {
+  btn.classList.toggle('active');
+}
+ 
+// ─── SCROLL REVEAL ───
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal:not(.vis)').forEach(el => obs.observe(el));
+}
+initReveal();
+ 
+// ─── AI ASSISTANT ───
+const aiAnswers = {
+  'gst registration roadmap': `Here's your GST registration roadmap:\n\n1️⃣ <strong>Check eligibility</strong> — Turnover > ₹40L (goods) / ₹20L (services)? Or making inter-state supply? If yes, registration is mandatory.\n\n2️⃣ <strong>Documents needed</strong> — PAN, Aadhaar, bank statement, address proof, business registration certificate, passport photo.\n\n3️⃣ <strong>Portal steps</strong> — Visit gst.gov.in → New Registration → Fill Part A (basic details) → OTP verification → Fill Part B (documents) → Submit ARN.\n\n4️⃣ <strong>Timeline</strong> — GST officer reviews within 7 working days. GSTIN issued after approval.\n\nWant help with any specific step?`,
+  'itr & paperwork': `Here's how to pick the right ITR form:\n\n📄 <strong>ITR-1 (Sahaj)</strong> — Salaried individuals with income up to ₹50L, one house property, other sources.\n\n📄 <strong>ITR-2</strong> — Salary + capital gains / multiple properties / foreign income / director in company.\n\n📄 <strong>ITR-3</strong> — Business/profession income (not presumptive).\n\n📄 <strong>ITR-4 (Sugam)</strong> — Presumptive taxation (44AD, 44ADA, 44AE).\n\n📋 <strong>Common documents</strong> — Form 16, Form 26AS, AIS, bank statements, investment proofs (80C, 80D).\n\nWhat's your income situation? I'll suggest the exact form.`,
+  'roc & director': `Key ROC compliance deadlines for companies:\n\n📅 <strong>MGT-7 / MGT-7A</strong> — Annual Return. Due: 60 days after AGM (usually by 29 Nov).\n\n📅 <strong>AOC-4</strong> — Financial Statements. Due: 30 days after AGM (usually by 29 Oct).\n\n📅 <strong>DIR-3 KYC</strong> — Director KYC. Due: 30 September every year.\n\n📅 <strong>DPT-3</strong> — Deposits return. Due: 30 June.\n\n📅 <strong>ADT-1</strong> — Auditor appointment. Due: 15 days after AGM.\n\n⚠️ Late filing penalty: ₹100/day per form. No cap! File on time.\n\nWant a personalized compliance calendar for your company?`,
+  'notices & appeals': `Don't panic if you receive a tax notice. Here's what to do:\n\n📩 <strong>Step 1: Read carefully</strong> — Identify the section under which the notice is issued (e.g., 143(1), 148, 139(9), 142(1)).\n\n⏱️ <strong>Step 2: Check deadline</strong> — Most notices have a 15–30 day response window. Never ignore.\n\n📋 <strong>Step 3: Gather documents</strong> — Collect all relevant proofs (Form 26AS, bank statements, investment proofs, ITR acknowledgment).\n\n👨‍💼 <strong>Step 4: Involve CA for</strong> — Scrutiny assessments (143(3)), demand notices, search & seizure, or any notice under 148.\n\n💡 <strong>Step 5: Respond via portal</strong> — Log into Income Tax portal > e-Proceedings > Respond to notice.\n\nWant help identifying your specific notice type?`,
+  'llp vs private': `Here's a detailed LLP vs Pvt Ltd comparison:\n\n<table style="width:100%;font-size:12px;border-collapse:collapse;">\n<tr style="background:var(--purple-pale)"><th style="padding:8px;text-align:left;">Parameter</th><th style="padding:8px;">LLP</th><th style="padding:8px;">Pvt Ltd</th></tr>\n<tr><td style="padding:8px;border-bottom:1px solid var(--border)">Min partners/directors</td><td style="padding:8px;text-align:center;">2</td><td style="padding:8px;text-align:center;">2</td></tr>\n<tr><td style="padding:8px;border-bottom:1px solid var(--border)">Liability</td><td style="padding:8px;text-align:center;">Limited ✅</td><td style="padding:8px;text-align:center;">Limited ✅</td></tr>\n<tr><td style="padding:8px;border-bottom:1px solid var(--border)">Equity funding</td><td style="padding:8px;text-align:center;">❌ Not possible</td><td style="padding:8px;text-align:center;">✅ Easy</td></tr>\n<tr><td style="padding:8px;border-bottom:1px solid var(--border)">Annual compliance</td><td style="padding:8px;text-align:center;">Lower</td><td style="padding:8px;text-align:center;">Higher</td></tr>\n<tr><td style="padding:8px;">Best for</td><td style="padding:8px;text-align:center;">Professionals, services</td><td style="padding:8px;text-align:center;">Startups, scaling</td></tr>\n</table>\n\n💡 <strong>Recommendation</strong>: If you plan to raise funding or scale fast → Pvt Ltd. If you're a service professional or consultant → LLP.\n\nWould you like help choosing the right structure for your specific business?`,
+  'default': `That's a great question about Indian tax and compliance! Our AI is continuously learning.\n\nFor detailed and accurate guidance on this specific query, I recommend:\n\n• 👨‍💼 <strong>Book a free CA consultation</strong> — Our experts respond within 2 hours\n• 📞 <strong>Call us</strong>: 9696 160160\n• 💬 <strong>WhatsApp</strong>: Chat with a CA live\n\nOr feel free to ask me about: <em>GST registration, ITR filing, ROC compliance, LLP vs Pvt Ltd, or tax notices.</em>`
+};
+ 
+function getAIResponse(q) {
+  const lower = q.toLowerCase();
+  if (lower.includes('gst registration') || lower.includes('gst roadmap')) return aiAnswers['gst registration roadmap'];
+  if (lower.includes('itr') || lower.includes('income tax return') || lower.includes('paperwork')) return aiAnswers['itr & paperwork'];
+  if (lower.includes('roc') || lower.includes('director') || lower.includes('annual filing')) return aiAnswers['roc & director'];
+  if (lower.includes('notice') || lower.includes('appeal') || lower.includes('demand')) return aiAnswers['notices & appeals'];
+  if (lower.includes('llp') || lower.includes('private limited') || lower.includes('pvt ltd') || lower.includes('compare')) return aiAnswers['llp vs private'];
+  return aiAnswers['default'];
+}
+ 
+function addAIMsg(html, type) {
+  const area = document.getElementById('aiChatArea');
+  area.classList.add('visible');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${type}`;
+  div.style.cssText = 'opacity:0;transform:translateY(8px);transition:all 0.3s ease;';
+  const avatar = type === 'ai' ? '🤖' : '👤';
+  div.innerHTML = `<div class="cmsg-avatar">${avatar}</div><div class="cmsg-bubble">${html}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  setTimeout(() => { div.style.opacity='1'; div.style.transform='translateY(0)'; }, 50);
+}
+ 
+function sendAI() {
+  const input = document.getElementById('aiInput');
+  const q = input.value.trim();
+  if (!q) return;
+  document.getElementById('aiTopics').style.display = 'none';
+  addAIMsg(q, 'user');
+  input.value = '';
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg ai'; typing.id = 'typing';
+  typing.innerHTML = '<div class="cmsg-avatar">🤖</div><div class="cmsg-bubble" style="color:var(--text-muted)">Thinking<span id="tdots">...</span></div>';
+  document.getElementById('aiChatArea').appendChild(typing);
+  let d=0; const ti = setInterval(()=>{const s=document.getElementById('tdots');if(s)s.textContent='.'.repeat((++d%3)+1);},400);
+  setTimeout(()=>{
+    clearInterval(ti);
+    const t=document.getElementById('typing'); if(t)t.remove();
+    addAIMsg(getAIResponse(q),'ai');
+  }, 1200);
+}
+ 
+function askTopic(title, desc) {
+  document.getElementById('aiTopics').style.display = 'none';
+  document.getElementById('aiChatArea').classList.add('visible');
+  addAIMsg(title, 'user');
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg ai'; typing.id = 'typing2';
+  typing.innerHTML = '<div class="cmsg-avatar">🤖</div><div class="cmsg-bubble" style="color:var(--text-muted)">Thinking...</div>';
+  document.getElementById('aiChatArea').appendChild(typing);
+  setTimeout(()=>{
+    const t=document.getElementById('typing2'); if(t)t.remove();
+    const lower = title.toLowerCase();
+    let resp = aiAnswers['default'];
+    if(lower.includes('gst')) resp = aiAnswers['gst registration roadmap'];
+    else if(lower.includes('itr')) resp = aiAnswers['itr & paperwork'];
+    else if(lower.includes('roc')) resp = aiAnswers['roc & director'];
+    else if(lower.includes('notice')) resp = aiAnswers['notices & appeals'];
+    else if(lower.includes('llp')) resp = aiAnswers['llp vs private'];
+    addAIMsg(resp,'ai');
+  }, 1100);
+}
+ 
+function quickAction(label) {
+  document.getElementById('aiInput').value = label;
+  sendAI();
+}
+ 
+function resetAIChat() {
+  document.getElementById('aiTopics').style.display = '';
+  const area = document.getElementById('aiChatArea');
+  area.classList.remove('visible');
+  area.innerHTML = '';
+}
+</script>
+</body>
+</html>
